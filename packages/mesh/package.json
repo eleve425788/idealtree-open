@@ -1,7 +1,7 @@
 {
   "name": "@idealtree/mesh",
-  "version": "0.1.0",
-  "description": "Secure mesh networking for IdealTree Open (Phase 3 — scaffold)",
+  "version": "0.2.0",
+  "description": "Secure WebSocket mesh networking for IdealTree Open",
   "license": "Apache-2.0",
   "type": "module",
   "main": "./dist/index.js",
@@ -21,9 +21,13 @@
     "clean": "rm -rf dist"
   },
   "dependencies": {
-    "@idealtree/core": "workspace:*"
+    "@idealtree/core": "workspace:*",
+    "@idealtree/database": "workspace:*",
+    "@idealtree/sync": "workspace:*",
+    "ws": "^8.18.0"
   },
   "devDependencies": {
+    "@types/ws": "^8.5.13",
     "typescript": "^5.7.3",
     "vitest": "^2.1.8",
     "tsup": "^8.3.5",

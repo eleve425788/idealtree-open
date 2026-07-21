@@ -10,10 +10,9 @@ import { createIdealTree, syncClients } from "@idealtree/sdk";
 async function main(): Promise<void> {
   console.log("IdealTree Open — offline notes demo\n");
 
-  const phone = createIdealTree({ nodeId: "phone" });
-  const laptop = createIdealTree({ nodeId: "laptop" });
+  const phone = createIdealTree({ nodeId: "phone", mesh: false });
+  const laptop = createIdealTree({ nodeId: "laptop", mesh: false });
 
-  // Phone works offline.
   phone.setOffline(true);
   await phone.put("notes", "grocery", {
     title: "Groceries",
@@ -21,14 +20,12 @@ async function main(): Promise<void> {
   });
   console.log("[phone] wrote note while offline");
 
-  // Laptop stays online and writes another note.
   await laptop.put("notes", "ideas", {
     title: "Ideas",
     body: "edge-first sync with vector clocks",
   });
   console.log("[laptop] wrote note online");
 
-  // Connectivity returns.
   phone.setOffline(false);
   console.log("\n[network] connectivity restored — syncing…");
 
@@ -43,8 +40,8 @@ async function main(): Promise<void> {
   console.log("\n[phone] has laptop note:", phoneIdeas?.data);
   console.log("[laptop] has phone note:", laptopGrocery?.data);
 
-  phone.dispose();
-  laptop.dispose();
+  await phone.dispose();
+  await laptop.dispose();
   console.log("\nDone.");
 }
 

@@ -1,7 +1,7 @@
 {
   "name": "@idealtree/ai",
-  "version": "0.1.0",
-  "description": "Edge AI runtime for IdealTree Open (Phase 3 — scaffold)",
+  "version": "0.2.0",
+  "description": "Local edge AI runtime for IdealTree Open",
   "license": "Apache-2.0",
   "type": "module",
   "main": "./dist/index.js",

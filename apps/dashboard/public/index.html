@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IdealTree — Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="atmosphere" aria-hidden="true"></div>
+
+    <header class="top">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"></span>
+        <div>
+          <p class="brand-name">IdealTree</p>
+          <p class="brand-sub">Open Admin</p>
+        </div>
+      </div>
+      <p class="live" id="live-pill">connecting…</p>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>Edge control for a resilient tree of nodes.</h1>
+        <p class="lede">
+          Inspect local storage, mesh peers, cloud sync, and on-device AI from one place.
+        </p>
+        <div class="cta-row">
+          <button type="button" id="btn-sync" class="btn primary">Sync now</button>
+          <button type="button" id="btn-refresh" class="btn ghost">Refresh</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="status-heading">
+        <div class="panel-head">
+          <h2 id="status-heading">Node status</h2>
+          <p id="node-id" class="mono">—</p>
+        </div>
+        <div class="metrics" id="metrics"></div>
+      </section>
+
+      <section class="split">
+        <article class="panel" aria-labelledby="docs-heading">
+          <div class="panel-head">
+            <h2 id="docs-heading">Documents</h2>
+          </div>
+          <form id="doc-form" class="stack">
+            <label>
+              Collection
+              <input name="collection" value="notes" required />
+            </label>
+            <label>
+              Document id
+              <input name="id" placeholder="note-1" required />
+            </label>
+            <label>
+              JSON body
+              <textarea name="data" rows="4">{"title":"Hello edge"}</textarea>
+            </label>
+            <button class="btn primary" type="submit">Write document</button>
+          </form>
+          <ul id="doc-list" class="doc-list"></ul>
+        </article>
+
+        <article class="panel" aria-labelledby="ai-heading">
+          <div class="panel-head">
+            <h2 id="ai-heading">Edge AI</h2>
+          </div>
+          <form id="ai-form" class="stack">
+            <label>
+              Model
+              <select name="modelId" id="model-select"></select>
+            </label>
+            <label>
+              Prompt
+              <textarea name="prompt" rows="3">Summarize IdealTree for a developer.</textarea>
+            </label>
+            <label>
+              Context (optional)
+              <textarea name="context" rows="3">IdealTree is an offline-first edge platform with local sync, mesh networking, and on-device AI.</textarea>
+            </label>
+            <button class="btn primary" type="submit">Run inference</button>
+          </form>
+          <pre id="ai-out" class="out" hidden></pre>
+        </article>
+      </section>
+
+      <section class="panel" aria-labelledby="mesh-heading">
+        <div class="panel-head">
+          <h2 id="mesh-heading">Mesh & cloud</h2>
+        </div>
+        <div class="split tight">
+          <div>
+            <p class="label">Mesh address</p>
+            <p id="mesh-addr" class="mono">—</p>
+            <form id="mesh-form" class="inline">
+              <input name="address" placeholder="ws://127.0.0.1:PORT" required />
+              <button class="btn primary" type="submit">Connect peer</button>
+            </form>
+            <ul id="mesh-peers" class="doc-list"></ul>
+          </div>
+          <div>
+            <p class="label">Cloud hub</p>
+            <p id="cloud-url" class="mono">—</p>
+            <p id="cloud-docs" class="muted"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>IdealTree Open · local-first admin · data stays on this node unless you sync</p>
+    </footer>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

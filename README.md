@@ -8,29 +8,21 @@ Instead of relying entirely on centralized cloud services, IdealTree Open enable
 
 ---
 
-## Vision
-
-Our mission is to make edge computing accessible to every developer.
-
-IdealTree Open combines distributed storage, local AI, secure networking, and offline-first synchronization into a single modular platform.
-
----
-
 ## Status
 
-**v0.1.0 — Phase 2 in progress**
-
-Working packages today:
+**v0.2.0 — Phase 3/4 features live**
 
 | Package | Description |
 |---------|-------------|
 | `@idealtree/core` | Shared types, vector clocks, hashing |
 | `@idealtree/storage` | Content-addressed blob storage |
-| `@idealtree/database` | Local-first document DB with versioned records |
+| `@idealtree/database` | Local-first document DB |
 | `@idealtree/sync` | Offline queue + peer synchronization |
+| `@idealtree/mesh` | **WebSocket mesh networking** |
+| `@idealtree/ai` | **On-device edge AI inference** |
+| `@idealtree/cloud` | **HTTP / filesystem cloud adapters** |
 | `@idealtree/sdk` | Unified developer client |
-| `@idealtree/mesh` | Mesh networking API scaffold (Phase 3) |
-| `@idealtree/ai` | Edge AI runtime scaffold (Phase 3) |
+| `@idealtree/dashboard` | **Admin dashboard** |
 
 ---
 
@@ -42,51 +34,45 @@ pnpm build
 pnpm test
 ```
 
-Run the offline notes demo:
-
-```bash
-pnpm --filter @idealtree/example-offline-notes start
-```
-
-### SDK usage
+### SDK
 
 ```ts
-import { createIdealTree, syncClients } from "@idealtree/sdk";
+import { createIdealTree, createCloudHub } from "@idealtree/sdk";
 
 const edge = createIdealTree({ nodeId: "device-1" });
 await edge.put("notes", "1", { title: "Works offline" });
 
-// Later, when another node is reachable:
-const peer = createIdealTree({ nodeId: "device-2" });
-await syncClients(edge, peer);
+// Mesh
+const addr = await edge.listenMesh();
+// another node: await peer.connectMesh(addr);
+
+// Cloud hub
+const hub = createCloudHub();
+const { url } = await hub.listen(8788);
+edge.connectCloud({ url });
+await edge.synchronize();
+
+// Edge AI (local, no cloud calls)
+const answer = await edge.ai!.infer({
+  modelId: "edge-qa",
+  prompt: "What stays local?",
+  context: "Documents and inference run on-device. Sync is optional.",
+});
 ```
 
----
+### Admin dashboard
 
-## Core Features
+```bash
+pnpm --filter @idealtree/dashboard start
+# open http://127.0.0.1:8787
+```
 
-- Distributed Storage
-- Offline-First Synchronization
-- Local Database Replication
-- Edge AI Runtime *(scaffold)*
-- Secure Mesh Networking *(scaffold)*
-- Hybrid Cloud Synchronization *(planned)*
-- Developer SDK
-- Cross-platform APIs
+### Demos
 
----
-
-## Why IdealTree Open?
-
-Modern software depends heavily on centralized cloud infrastructure.
-
-IdealTree Open introduces a different approach:
-
-- Continue working without internet interruption
-- Reduce latency by processing data locally
-- Improve privacy through local-first architecture
-- Synchronize automatically when connectivity returns
-- Build applications that are resilient by design
+```bash
+pnpm --filter @idealtree/example-offline-notes start
+pnpm --filter @idealtree/example-mesh-cloud-ai start
+```
 
 ---
 
@@ -94,40 +80,29 @@ IdealTree Open introduces a different approach:
 
 ```
 packages/
-  core/       Shared primitives
-  storage/    Content-addressed storage engine
-  database/   Local document database
-  sync/       Synchronization engine
-  sdk/        Developer SDK
-  mesh/       Mesh networking (Phase 3 scaffold)
-  ai/         Edge AI runtime (Phase 3 scaffold)
+  core/ storage/ database/ sync/ mesh/ ai/ cloud/ sdk/
+apps/
+  dashboard/
 examples/
   offline-notes/
+  mesh-cloud-ai/
 ```
 
 ---
 
 ## Roadmap
 
-- [x] Initial Architecture
 - [x] Core Storage Engine
 - [x] Synchronization Engine
 - [x] Local Database
-- [ ] Edge AI Runtime
-- [ ] Mesh Networking
-- [x] Developer SDK (v0)
-- [ ] Administration Dashboard
-- [ ] First Stable Release
+- [x] Developer SDK
+- [x] Edge AI Runtime
+- [x] Mesh Networking
+- [x] Hybrid Cloud Adapters
+- [x] Administration Dashboard
+- [ ] First Stable Release v1.0
 
-See [Roadmap.md](./Roadmap.md) for phase details.
-
----
-
-## Contributing
-
-We welcome contributions from developers around the world.
-
-Please read [Contributing.md](./Contributing.md) before opening issues or pull requests.
+See [Roadmap.md](./Roadmap.md) and [ARCHITECTURE.md](./ARCHITECTURE.md).
 
 ---
 

@@ -1,7 +1,7 @@
 {
   "name": "@idealtree/sdk",
-  "version": "0.1.0",
-  "description": "Developer SDK for IdealTree Open — unified entry point for storage, database, and sync",
+  "version": "0.2.0",
+  "description": "Developer SDK for IdealTree Open — unified entry point for storage, database, sync, mesh, cloud, and edge AI",
   "license": "Apache-2.0",
   "type": "module",
   "main": "./dist/index.js",
@@ -24,7 +24,10 @@
     "@idealtree/core": "workspace:*",
     "@idealtree/storage": "workspace:*",
     "@idealtree/database": "workspace:*",
-    "@idealtree/sync": "workspace:*"
+    "@idealtree/sync": "workspace:*",
+    "@idealtree/mesh": "workspace:*",
+    "@idealtree/ai": "workspace:*",
+    "@idealtree/cloud": "workspace:*"
   },
   "devDependencies": {
     "typescript": "^5.7.3",

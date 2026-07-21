@@ -21,6 +21,53 @@ importers:
         specifier: ^2.1.8
         version: 2.1.9(@types/node@22.20.1)
 
+  apps/dashboard:
+    dependencies:
+      '@idealtree/ai':
+        specifier: workspace:*
+        version: link:../../packages/ai
+      '@idealtree/cloud':
+        specifier: workspace:*
+        version: link:../../packages/cloud
+      '@idealtree/database':
+        specifier: workspace:*
+        version: link:../../packages/database
+      '@idealtree/mesh':
+        specifier: workspace:*
+        version: link:../../packages/mesh
+      '@idealtree/sdk':
+        specifier: workspace:*
+        version: link:../../packages/sdk
+    devDependencies:
+      '@types/node':
+        specifier: ^22.10.5
+        version: 22.20.1
+      tsx:
+        specifier: ^4.19.2
+        version: 4.23.1
+      typescript:
+        specifier: ^5.7.3
+        version: 5.9.3
+      vitest:
+        specifier: ^2.1.8
+        version: 2.1.9(@types/node@22.20.1)
+
+  examples/mesh-cloud-ai:
+    dependencies:
+      '@idealtree/sdk':
+        specifier: workspace:*
+        version: link:../../packages/sdk
+    devDependencies:
+      '@types/node':
+        specifier: ^22.10.5
+        version: 22.20.1
+      tsx:
+        specifier: ^4.19.2
+        version: 4.23.1
+      typescript:
+        specifier: ^5.7.3
+        version: 5.9.3
+
   examples/offline-notes:
     dependencies:
       '@idealtree/sdk':
@@ -42,6 +89,31 @@ importers:
       '@idealtree/core':
         specifier: workspace:*
         version: link:../core
+    devDependencies:
+      '@types/node':
+        specifier: ^22.10.5
+        version: 22.20.1
+      tsup:
+        specifier: ^8.3.5
+        version: 8.5.1(postcss@8.5.20)(tsx@4.23.1)(typescript@5.9.3)
+      typescript:
+        specifier: ^5.7.3
+        version: 5.9.3
+      vitest:
+        specifier: ^2.1.8
+        version: 2.1.9(@types/node@22.20.1)
+
+  packages/cloud:
+    dependencies:
+      '@idealtree/core':
+        specifier: workspace:*
+        version: link:../core
+      '@idealtree/database':
+        specifier: workspace:*
+        version: link:../database
+      '@idealtree/sync':
+        specifier: workspace:*
+        version: link:../sync
     devDependencies:
       '@types/node':
         specifier: ^22.10.5
@@ -98,10 +170,22 @@ importers:
       '@idealtree/core':
         specifier: workspace:*
         version: link:../core
+      '@idealtree/database':
+        specifier: workspace:*
+        version: link:../database
+      '@idealtree/sync':
+        specifier: workspace:*
+        version: link:../sync
+      ws:
+        specifier: ^8.18.0
+        version: 8.21.1
     devDependencies:
       '@types/node':
         specifier: ^22.10.5
         version: 22.20.1
+      '@types/ws':
+        specifier: ^8.5.13
+        version: 8.18.1
       tsup:
         specifier: ^8.3.5
         version: 8.5.1(postcss@8.5.20)(tsx@4.23.1)(typescript@5.9.3)
@@ -114,12 +198,21 @@ importers:
 
   packages/sdk:
     dependencies:
+      '@idealtree/ai':
+        specifier: workspace:*
+        version: link:../ai
+      '@idealtree/cloud':
+        specifier: workspace:*
+        version: link:../cloud
       '@idealtree/core':
         specifier: workspace:*
         version: link:../core
       '@idealtree/database':
         specifier: workspace:*
         version: link:../database
+      '@idealtree/mesh':
+        specifier: workspace:*
+        version: link:../mesh
       '@idealtree/storage':
         specifier: workspace:*
         version: link:../storage
@@ -777,6 +870,9 @@ packages:
   '@types/node@22.20.1':
     resolution: {integrity: sha512-EANqOCF9QFyra+4pfxUcX9STKJpCLjMbObVzljIJomAWSnuSIEAvyzEU53GaajbXJEgdh0iEcPL+DGvpUd4k1Q==}
 
+  '@types/ws@8.18.1':
+    resolution: {integrity: sha512-ThVF6DCVhA8kUGy+aazFQ4kXQ7E1Ty7A3ypFOe0IcJV8O/M511G99AW24irKrW56Wt44yG9+ij8FaqoBGkuBXg==}
+
   '@vitest/expect@2.1.9':
     resolution: {integrity: sha512-UJCIkTBenHeKT1TTlKMJWy1laZewsRIzYighyYiJKZreqtdxSos/S1t+ktRMQWu2CKqaarrkeszJx1cgC5tGZw==}
 
@@ -1163,6 +1259,18 @@ packages:
     engines: {node: '>=8'}
     hasBin: true
 
+  ws@8.21.1:
+    resolution: {integrity: sha512-+0NTnW77fFN/DjQi6k/Sq/Yvk4Sgajw7urW8V+asjXnRgDs9gyGkdb7EzgfhA4goXsRIZKE28fzIXBHEzhuiWw==}
+    engines: {node: '>=10.0.0'}
+    peerDependencies:
+      bufferutil: ^4.0.1
+      utf-8-validate: '>=5.0.2'
+    peerDependenciesMeta:
+      bufferutil:
+        optional: true
+      utf-8-validate:
+        optional: true
+
 snapshots:
 
   '@esbuild/aix-ppc64@0.21.5':
@@ -1484,6 +1592,10 @@ snapshots:
   '@types/node@22.20.1':
     dependencies:
       undici-types: 6.21.0
+
+  '@types/ws@8.18.1':
+    dependencies:
+      '@types/node': 22.20.1
 
   '@vitest/expect@2.1.9':
     dependencies:
@@ -1921,3 +2033,5 @@ snapshots:
     dependencies:
       siginfo: 2.0.0
       stackback: 0.0.2
+
+  ws@8.21.1: {}

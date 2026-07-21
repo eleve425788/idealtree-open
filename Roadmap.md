@@ -15,13 +15,13 @@
 
 ## Phase 3
 
-- [ ] Edge AI (`@idealtree/ai` — API scaffold exists)
-- [ ] Mesh Networking (`@idealtree/mesh` — API scaffold exists)
-- [ ] Durable filesystem / SQLite backends
-- [ ] Hybrid cloud sync adapters
+- [x] Edge AI (`@idealtree/ai`) — summarizer, sentiment, Q&A, embeddings, intent
+- [x] Mesh Networking (`@idealtree/mesh`) — WebSocket transport, handshake, gossip, sync peers
+- [x] Hybrid cloud sync adapters (`@idealtree/cloud`)
+- [ ] Durable SQLite / filesystem storage backends for the core DB
 
 ## Phase 4
 
-- [ ] Administration Dashboard
-- [ ] Public Developer APIs / HTTP gateway
+- [x] Administration Dashboard (`apps/dashboard`)
+- [x] Developer APIs (dashboard + cloud hub HTTP)
 - [ ] Stable Release v1.0
