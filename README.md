@@ -45,9 +45,48 @@ IdealTree Open introduces a different approach:
 
 ## Project Status
 
-🚧 Early Development
+🚧 Early Development — **v0.2.0** (secondary branch)
 
-This project is currently under active development.
+This project is currently under active development. The v0.2 core platform (storage, database, sync, CLI) is built on the `cursor/initial-core-platform-18a8` branch and is not yet merged to `main`.
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- Rust 1.85+ (stable)
+
+### Build
+
+```bash
+cargo build --release
+```
+
+### Run tests
+
+```bash
+cargo test
+```
+
+### Initialize a node
+
+```bash
+cargo run -p idealtree-cli -- init --data-dir ./my-node
+```
+
+### CLI examples
+
+```bash
+# Store a blob
+cargo run -p idealtree-cli -- storage put avatar.png --file ./avatar.png --data-dir ./my-node
+
+# Put a database record
+cargo run -p idealtree-cli -- db put users alice '{"name":"Alice"}' --data-dir ./my-node
+
+# Export sync batch
+cargo run -p idealtree-cli -- sync export --output ./sync-batch.json --data-dir ./my-node
+```
 
 ---
 
