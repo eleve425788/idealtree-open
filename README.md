@@ -10,7 +10,7 @@ Instead of relying entirely on centralized cloud services, IdealTree Open enable
 
 ## Status
 
-**v0.2.0 — Phase 3/4 features live**
+**v0.2.0 preview — developer prototype**
 
 | Package | Description |
 |---------|-------------|
@@ -19,20 +19,27 @@ Instead of relying entirely on centralized cloud services, IdealTree Open enable
 | `@idealtree/database` | Local-first document DB |
 | `@idealtree/sync` | Offline queue + peer synchronization |
 | `@idealtree/mesh` | **WebSocket mesh networking** |
-| `@idealtree/ai` | **On-device edge AI inference** |
+| `@idealtree/ai` | Local demo inference and embeddings |
 | `@idealtree/cloud` | **HTTP / filesystem cloud adapters** |
 | `@idealtree/sdk` | Unified developer client |
 | `@idealtree/dashboard` | **Admin dashboard** |
 
 ---
 
+This preview is for local evaluation, not production deployment.
+
 ## Quick start
 
+Requires Node.js 20+ and pnpm 9.15.0.
+
 ```bash
-pnpm install
+pnpm install --frozen-lockfile
 pnpm build
 pnpm test
+pnpm --filter @idealtree/example-offline-notes start
 ```
+
+The offline-notes demo simulates two devices in one process. It checks that notes stay local before synchronization and that both nodes receive each other's notes after reconnecting. It does not require credentials, a cloud account, or two physical devices.
 
 ### SDK
 

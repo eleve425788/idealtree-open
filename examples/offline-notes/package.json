@@ -6,7 +6,7 @@
   "license": "Apache-2.0",
   "type": "module",
   "scripts": {
-    "start": "tsx src/main.ts",
+    "start": "node --import tsx src/main.ts",
     "build": "tsc --noEmit",
     "test": "echo \"no tests\"",
     "lint": "tsc --noEmit",

@@ -5,6 +5,7 @@
  * then synchronize when connectivity returns.
  */
 
+import assert from "node:assert/strict";
 import { createIdealTree, syncClients } from "@idealtree/sdk";
 
 async function main(): Promise<void> {
@@ -26,6 +27,9 @@ async function main(): Promise<void> {
   });
   console.log("[laptop] wrote note online");
 
+  assert.equal(await laptop.get("notes", "grocery"), null);
+  assert.equal(await phone.get("notes", "ideas"), null);
+
   phone.setOffline(false);
   console.log("\n[network] connectivity restored — syncing…");
 
@@ -36,6 +40,9 @@ async function main(): Promise<void> {
 
   const phoneIdeas = await phone.get("notes", "ideas");
   const laptopGrocery = await laptop.get("notes", "grocery");
+
+  assert.equal(phoneIdeas?.data && (phoneIdeas.data as { title?: string }).title, "Ideas");
+  assert.equal(laptopGrocery?.data && (laptopGrocery.data as { title?: string }).title, "Groceries");
 
   console.log("\n[phone] has laptop note:", phoneIdeas?.data);
   console.log("[laptop] has phone note:", laptopGrocery?.data);
