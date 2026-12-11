@@ -20,4 +20,14 @@ We welcome contributions of all sizes, including:
 
 Please write clean, documented, and tested code whenever possible.
 
+## Local setup
+
+```bash
+pnpm install
+pnpm build
+pnpm test
+```
+
+Packages live under `packages/`. Prefer workspace dependencies (`workspace:*`) when linking IdealTree modules.
+
 Thank you for helping build the future of edge infrastructure.

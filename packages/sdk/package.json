@@ -1,0 +1,38 @@
+{
+  "name": "@idealtree/sdk",
+  "version": "0.2.0",
+  "description": "Developer SDK for IdealTree Open — unified entry point for storage, database, sync, mesh, cloud, and edge AI",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --clean",
+    "test": "vitest run",
+    "lint": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@idealtree/core": "workspace:*",
+    "@idealtree/storage": "workspace:*",
+    "@idealtree/database": "workspace:*",
+    "@idealtree/sync": "workspace:*",
+    "@idealtree/mesh": "workspace:*",
+    "@idealtree/ai": "workspace:*",
+    "@idealtree/cloud": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vitest": "^2.1.8",
+    "tsup": "^8.3.5",
+    "@types/node": "^22.10.5"
+  }
+}

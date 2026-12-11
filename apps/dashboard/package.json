@@ -1,0 +1,30 @@
+{
+  "name": "@idealtree/dashboard",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Administration dashboard for IdealTree Open",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/server.ts",
+    "start": "tsx src/server.ts",
+    "build": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@idealtree/sdk": "workspace:*",
+    "@idealtree/ai": "workspace:*",
+    "@idealtree/mesh": "workspace:*",
+    "@idealtree/cloud": "workspace:*",
+    "@idealtree/database": "workspace:*"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vitest": "^2.1.8",
+    "@types/node": "^22.10.5"
+  }
+}

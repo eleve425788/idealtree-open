@@ -8,67 +8,108 @@ Instead of relying entirely on centralized cloud services, IdealTree Open enable
 
 ---
 
-## Vision
+## Status
 
-Our mission is to make edge computing accessible to every developer.
+**v0.2.0 preview — developer prototype**
 
-IdealTree Open combines distributed storage, local AI, secure networking, and offline-first synchronization into a single modular platform.
-
----
-
-## Core Features
-
-- Distributed Storage
-- Offline-First Synchronization
-- Local Database Replication
-- Edge AI Runtime
-- Secure Mesh Networking
-- Hybrid Cloud Synchronization
-- Developer SDK
-- Cross-platform APIs
+| Package | Description |
+|---------|-------------|
+| `@idealtree/core` | Shared types, vector clocks, hashing |
+| `@idealtree/storage` | Content-addressed blob storage |
+| `@idealtree/database` | Local-first document DB |
+| `@idealtree/sync` | Offline queue + peer synchronization |
+| `@idealtree/mesh` | **WebSocket mesh networking** |
+| `@idealtree/ai` | Local demo inference and embeddings |
+| `@idealtree/cloud` | **HTTP / filesystem cloud adapters** |
+| `@idealtree/sdk` | Unified developer client |
+| `@idealtree/dashboard` | **Admin dashboard** |
 
 ---
 
-## Why IdealTree Open?
+This preview is for local evaluation, not production deployment.
 
-Modern software depends heavily on centralized cloud infrastructure.
+## Quick start
 
-IdealTree Open introduces a different approach:
+Requires Node.js 20+ and pnpm 9.15.0.
 
-- Continue working without internet interruption
-- Reduce latency by processing data locally
-- Improve privacy through local-first architecture
-- Synchronize automatically when connectivity returns
-- Build applications that are resilient by design
+```bash
+pnpm install --frozen-lockfile
+pnpm build
+pnpm test
+pnpm --filter @idealtree/example-offline-notes start
+```
+
+The offline-notes demo simulates two devices in one process. It checks that notes stay local before synchronization and that both nodes receive each other's notes after reconnecting. It does not require credentials, a cloud account, or two physical devices.
+
+### SDK
+
+```ts
+import { createIdealTree, createCloudHub } from "@idealtree/sdk";
+
+const edge = createIdealTree({ nodeId: "device-1" });
+await edge.put("notes", "1", { title: "Works offline" });
+
+// Mesh
+const addr = await edge.listenMesh();
+// another node: await peer.connectMesh(addr);
+
+// Cloud hub
+const hub = createCloudHub();
+const { url } = await hub.listen(8788);
+edge.connectCloud({ url });
+await edge.synchronize();
+
+// Edge AI (local, no cloud calls)
+const answer = await edge.ai!.infer({
+  modelId: "edge-qa",
+  prompt: "What stays local?",
+  context: "Documents and inference run on-device. Sync is optional.",
+});
+```
+
+### Admin dashboard
+
+```bash
+pnpm --filter @idealtree/dashboard start
+# open http://127.0.0.1:8787
+```
+
+### Demos
+
+```bash
+pnpm --filter @idealtree/example-offline-notes start
+pnpm --filter @idealtree/example-mesh-cloud-ai start
+```
 
 ---
 
-## Project Status
+## Repository layout
 
-🚧 Early Development
-
-This project is currently under active development.
+```
+packages/
+  core/ storage/ database/ sync/ mesh/ ai/ cloud/ sdk/
+apps/
+  dashboard/
+examples/
+  offline-notes/
+  mesh-cloud-ai/
+```
 
 ---
 
 ## Roadmap
 
-- Initial Architecture
-- Core Storage Engine
-- Synchronization Engine
-- Edge AI Runtime
-- Mesh Networking
-- Developer SDK
-- Administration Dashboard
-- First Stable Release
+- [x] Core Storage Engine
+- [x] Synchronization Engine
+- [x] Local Database
+- [x] Developer SDK
+- [x] Edge AI Runtime
+- [x] Mesh Networking
+- [x] Hybrid Cloud Adapters
+- [x] Administration Dashboard
+- [ ] First Stable Release v1.0
 
----
-
-## Contributing
-
-We welcome contributions from developers around the world.
-
-Please read our CONTRIBUTING.md before opening issues or pull requests.
+See [Roadmap.md](./Roadmap.md) and [ARCHITECTURE.md](./ARCHITECTURE.md).
 
 ---
 
